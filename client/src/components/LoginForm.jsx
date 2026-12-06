@@ -19,11 +19,17 @@ function LoginForm({ onLoggedIn }) {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <label>Email <input value={email} onChange={(e) => setEmail(e.target.value)} /></label>
-      <label>Password <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} /></label>
-      <button>Log in</button>
-      {error && <p role="alert">{error}</p>}
+    <form className="auth-form" onSubmit={handleSubmit}>
+      <div className="field">
+        <label htmlFor="login-email">Email</label>
+        <input id="login-email" value={email} onChange={(e) => setEmail(e.target.value)} />
+      </div>
+      <div className="field">
+        <label htmlFor="login-password">Password</label>
+        <input id="login-password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
+      </div>
+      <button className="btn btn-primary">Log in</button>
+      {error && <p className="auth-error" role="alert">{error}</p>}
     </form>
   );
 }

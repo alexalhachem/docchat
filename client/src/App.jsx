@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import './App.css';
 import LoginForm from './components/LoginForm';
 import RegisterForm from './components/RegisterForm';
 import Uploader from './components/Uploader';
@@ -9,6 +10,7 @@ function App() {
   const [documentId, setDocumentId] = useState(null);
   const [documentTitle, setDocumentTitle] = useState('');
   const [registrationOpen, setRegistrationOpen] = useState(true);
+  const [authTab, setAuthTab] = useState('login');
 
   useEffect(() => {
     fetch('/api/me', { credentials: 'include' })
@@ -38,20 +40,67 @@ function App() {
 
   if (user) {
     return (
-      <main>
-        <p>Hi, {user.name}! <button onClick={logout}>Log out</button></p>
-        <Uploader onUploaded={setDocumentId} currentTitle={documentTitle} />
-        <Chat documentId={documentId} />
-      </main>
+      <div className="app-shell">
+        <header className="topbar">
+          <div className="brand">
+            <span className="brand-mark">✦</span>
+            DocChat
+          </div>
+          <div className="user-pill">
+            <span className="avatar">{user.name?.[0]?.toUpperCase() ?? '?'}</span>
+            {user.name}
+            <button className="btn btn-ghost" onClick={logout}>Log out</button>
+          </div>
+        </header>
+        <main className="workspace">
+          <div className="panel uploader">
+            <div className="panel-header">
+              <h3>Document</h3>
+              <span className="status-dot" />
+            </div>
+            <Uploader onUploaded={setDocumentId} currentTitle={documentTitle} />
+          </div>
+          <div className="panel chat-panel">
+            <Chat documentId={documentId} />
+          </div>
+        </main>
+      </div>
     );
   }
+
   return (
-    <main>
-      <h2>Create an account</h2>
-      <RegisterForm onLoggedIn={setUser} disabled={!registrationOpen} />
-      <h2>Or log in</h2>
-      <LoginForm onLoggedIn={setUser} />
-    </main>
+    <div className="auth-shell">
+      <section className="auth-hero">
+        <div className="auth-hero-glow" />
+        <span className="auth-hero-badge">✦ AI-powered document chat</span>
+        <h1>Talk to your documents, <span className="gradient-text">instantly.</span></h1>
+        <p className="lead">
+          Upload a PDF or text file and ask questions in plain language — DocChat
+          reads it and answers using Gemini, grounded in your own material.
+        </p>
+      </section>
+      <section className="auth-panel">
+        <div className="auth-card">
+          <div className="auth-tabs">
+            <button
+              className={`auth-tab ${authTab === 'login' ? 'active' : ''}`}
+              onClick={() => setAuthTab('login')}
+            >
+              Log in
+            </button>
+            <button
+              className={`auth-tab ${authTab === 'register' ? 'active' : ''}`}
+              onClick={() => setAuthTab('register')}
+            >
+              Create account
+            </button>
+          </div>
+          {authTab === 'login'
+            ? <LoginForm onLoggedIn={setUser} />
+            : <RegisterForm onLoggedIn={setUser} disabled={!registrationOpen} />}
+        </div>
+      </section>
+    </div>
   );
 }
 

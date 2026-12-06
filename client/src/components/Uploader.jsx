@@ -16,12 +16,14 @@ function Uploader({ onUploaded, currentTitle }) {
   }
 
   return (
-    <div>
-      <label style={{ display: 'inline-block', padding: '8px 14px', background: '#2563eb', color: '#fff', borderRadius: '8px', cursor: 'pointer' }}>
-        Choose a document (PDF or .txt)
+    <div className="uploader">
+      <label className="dropzone">
+        <span className="dropzone-icon">⇪</span>
+        <span className="dropzone-title">Choose a document</span>
+        <span className="dropzone-sub">PDF, .txt or .md</span>
         <input type="file" accept=".pdf,.txt,.md" onChange={handleFile} style={{ display: 'none' }} />
       </label>
-      <p role="status">
+      <p className="doc-status" role="status">
         {status || (currentTitle ? `Current document: ${currentTitle}` : 'No document loaded yet.')}
       </p>
     </div>

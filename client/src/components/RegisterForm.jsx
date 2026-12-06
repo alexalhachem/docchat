@@ -20,13 +20,27 @@ function RegisterForm({ onLoggedIn, disabled }) {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <label>Email <input value={email} onChange={(e) => setEmail(e.target.value)} disabled={disabled} /></label>
-      <label>Name <input value={name} onChange={(e) => setName(e.target.value)} disabled={disabled} /></label>
-      <label>Password <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} disabled={disabled} /></label>
-      <button disabled={disabled}>Register</button>
-      {disabled && <p role="note">Sign-up is disabled for this educational demo — new accounts can't be created on the live site. Use an account made during development.</p>}
-      {error && <p role="alert">{error}</p>}
+    <form className="auth-form" onSubmit={handleSubmit}>
+      {disabled && (
+        <p className="auth-note" role="note">
+          Sign-up is disabled for this educational demo — new accounts can't be
+          created on the live site. Use an account made during development.
+        </p>
+      )}
+      <div className="field">
+        <label htmlFor="register-email">Email</label>
+        <input id="register-email" value={email} onChange={(e) => setEmail(e.target.value)} disabled={disabled} />
+      </div>
+      <div className="field">
+        <label htmlFor="register-name">Name</label>
+        <input id="register-name" value={name} onChange={(e) => setName(e.target.value)} disabled={disabled} />
+      </div>
+      <div className="field">
+        <label htmlFor="register-password">Password</label>
+        <input id="register-password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} disabled={disabled} />
+      </div>
+      <button className="btn btn-primary" disabled={disabled}>Register</button>
+      {error && <p className="auth-error" role="alert">{error}</p>}
     </form>
   );
 }

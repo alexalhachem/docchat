@@ -38,18 +38,31 @@ function Chat({ documentId }) {
   }
 
   return (
-    <section aria-label="DocChat">
+    <section aria-label="DocChat" style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
       <div className="chat-log">
+        {messages.length === 0 && !loading && (
+          <p className="chat-empty">Upload a document, then ask anything about it here.</p>
+        )}
         {messages.map((m, i) => (
-          <p key={i} className={m.role}><strong>{m.role}:</strong> {m.text}</p>
+          <div key={i} className={`bubble-row ${m.role === 'user' ? 'user' : 'bot'}`}>
+            <span className="bubble-avatar">{m.role === 'user' ? 'You' : '✦'}</span>
+            <div className="bubble">{m.text}</div>
+          </div>
         ))}
-        {loading && <p>Studying your material…</p>}
-        {error && <p role="alert">{error}</p>}
+        {loading && (
+          <div className="bubble-row bot">
+            <span className="bubble-avatar">✦</span>
+            <div className="bubble">
+              <span className="typing-dots"><span /><span /><span /></span>
+            </div>
+          </div>
+        )}
       </div>
-      <form onSubmit={send}>
+      {error && <p className="chat-error" role="alert">{error}</p>}
+      <form className="chat-form" onSubmit={send}>
         <input value={input} onChange={(e) => setInput(e.target.value)}
           placeholder="Ask about this document…" aria-label="Your question" />
-        <button disabled={loading}>Ask</button>
+        <button className="btn btn-primary" disabled={loading}>Ask</button>
       </form>
       <p className="disclaimer">
         Answers are AI-generated from the file you uploaded and may be inaccurate —
